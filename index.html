@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://localhost:8080 https:; style-src 'self'; img-src 'self' data:">
+  <title>Sign in</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="ring" aria-hidden="true"></div>
+
+  <main class="stage">
+    <div class="card">
+
+      <!-- LOGIN -->
+      <section data-view="login" aria-labelledby="login-title">
+        <h1 id="login-title" tabindex="-1">Welcome back</h1>
+        <p class="lede">Sign in with your username or email.</p>
+        <form data-form="login" novalidate>
+          <div class="alert error" role="alert" data-form-error hidden></div>
+          <div class="alert success" role="status" data-form-success hidden></div>
+
+          <div class="field">
+            <label for="login-identifier">Username or email</label>
+            <input id="login-identifier" name="identifier" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="login-identifier-error">
+            <p class="field-error" id="login-identifier-error" data-error-for="identifier"></p>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="password-wrap">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" aria-describedby="login-password-error">
+              <button type="button" class="toggle" data-toggle-password aria-pressed="false" aria-label="Show password">Show</button>
+            </div>
+            <p class="field-error" id="login-password-error" data-error-for="password"></p>
+          </div>
+
+          <div class="row">
+            <label class="check"><input type="checkbox" name="rememberMe"> Remember me</label>
+            <a href="#forgot">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="primary" data-label="Sign in" data-loading-label="Signing in…"><span class="spinner" aria-hidden="true"></span><span class="label">Sign in</span></button>
+        </form>
+        <p class="switch">New here? <a href="#register">Create an account</a></p>
+      </section>
+
+      <!-- REGISTER -->
+      <section data-view="register" aria-labelledby="register-title" hidden>
+        <h1 id="register-title" tabindex="-1">Create your account</h1>
+        <p class="lede">It takes under a minute.</p>
+        <form data-form="register" novalidate>
+          <div class="alert error" role="alert" data-form-error hidden></div>
+          <div class="alert success" role="status" data-form-success hidden></div>
+
+          <div class="field">
+            <label for="reg-username">Username</label>
+            <input id="reg-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="reg-username-hint reg-username-error">
+            <p class="hint" id="reg-username-hint">3 to 50 letters, numbers, dots, dashes or underscores.</p>
+            <p class="field-error" id="reg-username-error" data-error-for="username"></p>
+          </div>
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" name="email" type="email" autocomplete="email" aria-describedby="reg-email-error">
+            <p class="field-error" id="reg-email-error" data-error-for="email"></p>
+          </div>
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <div class="password-wrap">
+              <input id="reg-password" name="password" type="password" autocomplete="new-password" aria-describedby="reg-password-hint reg-password-error">
+              <button type="button" class="toggle" data-toggle-password aria-pressed="false" aria-label="Show password">Show</button>
+            </div>
+            <p class="hint" id="reg-password-hint">At least 8 characters, with a letter and a number.</p>
+            <p class="field-error" id="reg-password-error" data-error-for="password"></p>
+          </div>
+          <div class="field">
+            <label for="reg-confirm">Confirm password</label>
+            <input id="reg-confirm" name="confirm" type="password" autocomplete="new-password" aria-describedby="reg-confirm-error">
+            <p class="field-error" id="reg-confirm-error" data-error-for="confirm"></p>
+          </div>
+
+          <button type="submit" class="primary" data-label="Create account" data-loading-label="Creating account…"><span class="spinner" aria-hidden="true"></span><span class="label">Create account</span></button>
+        </form>
+        <p class="switch">Already registered? <a href="#login">Sign in</a></p>
+      </section>
+
+      <!-- FORGOT PASSWORD -->
+      <section data-view="forgot" aria-labelledby="forgot-title" hidden>
+        <h1 id="forgot-title" tabindex="-1">Reset your password</h1>
+        <p class="lede">Enter your email and we will send a reset link.</p>
+        <form data-form="forgot" novalidate>
+          <div class="alert error" role="alert" data-form-error hidden></div>
+          <div class="alert success" role="status" data-form-success hidden></div>
+          <div class="field">
+            <label for="forgot-email">Email</label>
+            <input id="forgot-email" name="email" type="email" autocomplete="email" aria-describedby="forgot-email-error">
+            <p class="field-error" id="forgot-email-error" data-error-for="email"></p>
+          </div>
+          <button type="submit" class="primary" data-label="Send reset link" data-loading-label="Sending…"><span class="spinner" aria-hidden="true"></span><span class="label">Send reset link</span></button>
+        </form>
+        <p class="switch"><a href="#login">Back to sign in</a></p>
+      </section>
+
+      <!-- RESET PASSWORD (opened from the emailed link: #reset=TOKEN) -->
+      <section data-view="reset" aria-labelledby="reset-title" hidden>
+        <h1 id="reset-title" tabindex="-1">Choose a new password</h1>
+        <form data-form="reset" novalidate>
+          <div class="alert error" role="alert" data-form-error hidden></div>
+          <div class="alert success" role="status" data-form-success hidden></div>
+          <div class="field">
+            <label for="reset-password">New password</label>
+            <div class="password-wrap">
+              <input id="reset-password" name="password" type="password" autocomplete="new-password" aria-describedby="reset-password-error">
+              <button type="button" class="toggle" data-toggle-password aria-pressed="false" aria-label="Show password">Show</button>
+            </div>
+            <p class="field-error" id="reset-password-error" data-error-for="password"></p>
+          </div>
+          <div class="field">
+            <label for="reset-confirm">Confirm new password</label>
+            <input id="reset-confirm" name="confirm" type="password" autocomplete="new-password" aria-describedby="reset-confirm-error">
+            <p class="field-error" id="reset-confirm-error" data-error-for="confirm"></p>
+          </div>
+          <button type="submit" class="primary" data-label="Update password" data-loading-label="Updating…"><span class="spinner" aria-hidden="true"></span><span class="label">Update password</span></button>
+        </form>
+      </section>
+
+      <!-- SIGNED IN -->
+      <section data-view="welcome" aria-labelledby="welcome-title" hidden>
+        <h1 id="welcome-title" tabindex="-1">You are signed in</h1>
+        <dl class="profile">
+          <dt>Username</dt><dd data-profile="username"></dd>
+          <dt>Email</dt><dd data-profile="email"></dd>
+          <dt>Member since</dt><dd data-profile="createdAt"></dd>
+        </dl>
+        <div class="alert error" role="alert" data-welcome-error hidden></div>
+        <button type="button" class="primary" data-signout>Sign out</button>
+      </section>
+
+    </div>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
